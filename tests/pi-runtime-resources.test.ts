@@ -22,7 +22,6 @@ describe("real CLI resource startup (offline, no model requests)", () => {
 					packages: [resolve(".")],
 					defaultTools: ["+codemode"],
 					defaultProjectTrust: "always",
-					enableInstallTelemetry: false,
 				}),
 			);
 			await put(join(cwd, ".pi/settings.json"), JSON.stringify({ codemode: { mode: "only" } }));
