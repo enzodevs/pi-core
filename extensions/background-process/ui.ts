@@ -1,5 +1,6 @@
 import type { ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
 import { Key, matchesKey, truncateToWidth } from "@earendil-works/pi-tui";
+import { printableInput } from "../ui/printable.js";
 import { displayText, lineWindow, sectionPanel, wrapped } from "../ui/sections.js";
 import type { BackgroundProcessRun } from "./index.js";
 
@@ -170,7 +171,7 @@ export async function showProcesses(
 					}
 					if (matchesKey(input, Key.escape)) return done();
 					notice = undefined;
-					if ((input === "s" || input === "S") && selected) {
+					if (printableInput(input)?.toLowerCase() === "s" && selected) {
 						if (selected.status === "running" && onStop) confirmingId = selected.id;
 						else notice = "Process is not running.";
 					} else if (matchesKey(input, Key.tab) || matchesKey(input, Key.shift("tab"))) {

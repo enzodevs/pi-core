@@ -7,6 +7,7 @@ import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-a
 import { CURSOR_MARKER, Key, matchesKey, truncateToWidth } from "@earendil-works/pi-tui";
 import { Type } from "typebox";
 import { responsivePanel } from "../ui/presentation.js";
+import { printableInput } from "../ui/printable.js";
 
 const STATUS_ID = "pi-core-sudo";
 const MAX_COMMAND_BYTES = 8 * 1024;
@@ -220,7 +221,7 @@ async function promptPassword(ctx: ExtensionContext): Promise<Buffer | undefined
 					if (matchesKey(data, Key.escape) || matchesKey(data, Key.ctrl("c"))) return done(null);
 					if (matchesKey(data, Key.backspace)) password = [...password].slice(0, -1).join("");
 					else if (matchesKey(data, Key.ctrl("u"))) password = "";
-					else if (!/[\p{Cc}]/u.test(data)) password += data;
+					else password += printableInput(data) ?? "";
 					tui.requestRender();
 				},
 				invalidate() {},

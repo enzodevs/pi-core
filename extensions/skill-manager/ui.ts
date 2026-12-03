@@ -9,6 +9,7 @@ import {
 	visibleWidth,
 	wrapTextWithAnsi,
 } from "@earendil-works/pi-tui";
+import { printableInput } from "../ui/printable.js";
 import { sectionPanel, wrapped } from "../ui/sections.js";
 import { SKILL_MODES, type SkillMode } from "./types.js";
 
@@ -219,7 +220,7 @@ export async function showSkillManager(
 					tui.requestRender();
 					return;
 				}
-				if (data === "/") {
+				if (printableInput(data) === "/") {
 					searching = true;
 					search.focused = focused;
 					tui.requestRender();

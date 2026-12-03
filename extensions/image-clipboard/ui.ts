@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { basename, extname } from "node:path";
 import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { Image, Key, matchesKey, SelectList } from "@earendil-works/pi-tui";
+import { printableInput } from "../ui/printable.js";
 import { displayText, lineWindow, sectionPanel, wrapped } from "../ui/sections.js";
 import type { ClipboardImageDraft } from "./state.js";
 
@@ -131,6 +132,7 @@ export async function showImages(
 				generation++;
 			},
 			handleInput(data) {
+				const shortcut = printableInput(data)?.toLowerCase();
 				if (confirming) {
 					if (matchesKey(data, Key.escape)) confirming = false;
 					else if (matchesKey(data, Key.enter)) {
@@ -150,8 +152,8 @@ export async function showImages(
 							image = undefined;
 						}
 					}
-				} else if (data === "d" || data === "D") confirming = !!list.getSelectedItem();
-				else if (data === "v" || data === "V") {
+				} else if (shortcut === "d") confirming = !!list.getSelectedItem();
+				else if (shortcut === "v") {
 					details = !details;
 					top = 0;
 				} else if (matchesKey(data, Key.escape)) {
