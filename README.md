@@ -125,6 +125,14 @@ The summary leads with an estimated next-request budget, split across the system
 
 Run `make translate-install` to download the verified TranslateGemma 4B Q6 model (3.2 GB), then `make translate-test` to measure local latency and inspect sample translations. Requires a recent `llama-server` on PATH. Inference is offline, and code/common technical literals and images are preserved. Failures block submission and retain the original draft; `/translate recover` restores it locally. See [setup, preservation, and limitations](extensions/translate/README.md).
 
+## Luna log selection pilot
+
+Not loaded by default: `extensions/luna-trim/index.ts` is intentionally absent from the `pi.extensions` manifest. To try it, load it explicitly (for example `pi -e ./extensions/luna-trim/index.ts --luna-trim`). No slash commands, tools or instructions are added.
+
+For allowlisted top-level test/build commands only, successful 8–48 KiB logs dominated by recognized progress lines can send those lines (including test names and paths) to GPT-6 Luna using Pi's OpenAI subscription. Enable only where sending that data is appropriate. No raw conversation, API-key fallback, file reads, failed commands or shell pipelines. Diagnostics, unrecognized lines and the beginning/end remain verbatim; omitted runs are marked. The exact original is recoverable using the path in the excerpt. Cancellation, unsupported output, unavailable OAuth, invalid selection or insufficient savings leave the log unchanged.
+
+Run `LUNA_TRIM_LIVE=1 npm test -- tests/luna-trim.test.ts` for a synthetic subscription smoke test (uses quota). For a task-level A/B, use fresh sessions with the same main model, effort and checkout; compare off vs on for verified task success, wall time, parent input, helper usage and full-log rereads. Excerpt bytes alone are not a quality or cost metric.
+
 ## Optional Headroom JSON pilot
 
 From this source checkout, run `make headroom-install` (requires `uv` and Python), then `make headroom-test`. Reload Pi and use `/headroom-json on` to opt in for this Pi process; `/headroom-json off` disables it. It stays off by default and adds no model-facing tool.
