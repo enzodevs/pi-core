@@ -190,7 +190,8 @@ describe("foreground bash handoff", () => {
 
 	it("preserves Pi's timeout diagnosis when the shell exited but a child holds its pipes", async () => {
 		const app = setup();
-		const command = `${JSON.stringify(process.execPath)} -e "setInterval(()=>console.log('pipe held'),20)" & exit 7`;
+		// Write immediately: a cold Node startup can outlast Pi's post-exit pipe idle window under load.
+		const command = "(while :; do echo 'pipe held'; sleep 0.02; done) & exit 7";
 		const id = pending(await app.bash(command, { timeout: 0.3 }));
 		const result = await app.control("wait", id);
 		expect(result.details.status).toBe("timed_out");
